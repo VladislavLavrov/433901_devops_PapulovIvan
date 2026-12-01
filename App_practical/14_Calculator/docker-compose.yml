@@ -10,7 +10,7 @@ services:
       MARIADB_USER: webdb
       MARIADB_PASSWORD: password
     ports:
-      - "0.0.0.0:6044:5404"
+      - "0.0.0.0:6044:3306"
 
   web:
     container_name: web-app-calculator-14
