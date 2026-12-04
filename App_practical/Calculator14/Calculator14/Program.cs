@@ -1,7 +1,20 @@
 
+using Calculator14.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Не задана строка подключения DefaultConnection.");
+
+builder.Services.AddDbContext<CalculatorContext>(options =>
+    options.UseMySql(
+        connectionString,
+        new MySqlServerVersion(new Version(10, 5, 15))
+    ));
+
 
 var app = builder.Build();
 
