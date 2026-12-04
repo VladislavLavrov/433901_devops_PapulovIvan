@@ -10,20 +10,4 @@ services:
       - "0.0.0.0:5014:5014"
     environment:
       ASPNETCORE_URLS: "http://+:5014"
-      ConnectionStrings__DefaultConnection: "Server=АДРЕС_БД;Port=ПОРТ;Database=14-WebCalculatorDb;Uid=ПОЛЬЗОВАТЕЛЬ;Pwd=ПАРОЛЬ;CharSet=utf8;"
-
-  web:
-    container_name: web-app-calculator-14
-    hostname: app
-    build:
-      context: .
-      dockerfile: Dockerfile
-    restart: always
-    ports:
-      - "0.0.0.0:5014:5014"
-    depends_on:
-      mariadb:
-        condition: service_healthy
-
-volumes:
-  mariadb_data:
+      ConnectionStrings__DefaultConnection: "Server=93.88.178.186;Port=5044;Database=14-WebCalculatorDb;Uid=root;Pwd=password;CharSet=utf8;"
