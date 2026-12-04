@@ -1,22 +1,16 @@
-
 services:
-  mariadb:
-    container_name: web-mariadb-14
-    hostname: mariadb
-    image: mariadb:10.5
+  web:
+    container_name: web-app-calculator-14
+    hostname: app
+    build:
+      context: .
+      dockerfile: Dockerfile
     restart: always
-    environment:
-      MARIADB_ROOT_PASSWORD: password
-      MARIADB_DATABASE: 14-WebCalculatorDb
     ports:
-      - "0.0.0.0:5044:3306"
-    volumes:
-      - mariadb_data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
+      - "0.0.0.0:5014:5014"
+    environment:
+      ASPNETCORE_URLS: "http://+:5014"
+      ConnectionStrings__DefaultConnection: "Server=АДРЕС_БД;Port=ПОРТ;Database=14-WebCalculatorDb;Uid=ПОЛЬЗОВАТЕЛЬ;Pwd=ПАРОЛЬ;CharSet=utf8;"
 
   web:
     container_name: web-app-calculator-14
