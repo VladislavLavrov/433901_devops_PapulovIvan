@@ -1,8 +1,47 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Калькулятор";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-5">
+    <h1 class="text-center">Калькулятор — вариант 14</h1>
+
+    <form asp-controller="Home" asp-action="Calculate" method="post" class="mt-4">
+        <div class="mb-3">
+            <label class="form-label">Первое число</label>
+            <input type="number" step="any" name="number1" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Второе число</label>
+            <input type="number" step="any" name="number2" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Операция</label>
+            <select name="operation" class="form-select">
+                <option value="Add">Сложение (+)</option>
+                <option value="Subtract">Вычитание (-)</option>
+                <option value="Multiply">Умножение (*)</option>
+                <option value="Divide">Деление (/)</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Вычислить
+        </button>
+    </form>
+
+    @if (ViewBag.Result != null)
+    {
+        <div class="alert alert-success mt-4">
+            Результат: <strong>@ViewBag.Result</strong>
+        </div>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger mt-4">
+            @ViewBag.Error
+        </div>
+    }
 </div>

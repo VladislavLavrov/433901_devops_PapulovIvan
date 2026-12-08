@@ -1,0 +1,36 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Получение проекта из GitHub'
+                checkout scm
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                echo 'Сборка Docker-образа'
+                sh 'docker compose build web'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Запуск приложения'
+                sh 'docker compose up -d web'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Сборка и развертывание выполнены успешно!'
+        }
+
+        failure {
+            echo 'При выполнении Pipeline произошла ошибка.'
+        }
+    }
+}

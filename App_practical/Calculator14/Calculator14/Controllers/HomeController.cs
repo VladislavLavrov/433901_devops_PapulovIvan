@@ -1,32 +1,50 @@
-using Calculator14.Models;
+
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 
 namespace Calculator14.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
-
-        public HomeController(ILogger<HomeController> logger)
-        {
-            _logger = logger;
-        }
-
         public IActionResult Index()
         {
             return View();
         }
 
-        public IActionResult Privacy()
+        [HttpPost]
+        public IActionResult Calculate(double number1, double number2, string operation)
         {
-            return View();
-        }
+            double result;
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            switch (operation)
+            {
+                case "Add":
+                    result = number1 + number2;
+                    break;
+
+                case "Subtract":
+                    result = number1 - number2;
+                    break;
+
+                case "Multiply":
+                    result = number1 * number2;
+                    break;
+
+                case "Divide":
+                    if (number2 == 0)
+                    {
+                        ViewBag.Error = "На ноль делить нельзя!";
+                        return View("Index");
+                    }
+                    result = number1 / number2;
+                    break;
+
+                default:
+                    ViewBag.Error = "Неизвестная операция";
+                    return View("Index");
+            }
+
+            ViewBag.Result = result;
+            return View("Index");
         }
     }
 }

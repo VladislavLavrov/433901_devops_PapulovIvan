@@ -1,0 +1,9 @@
+services:
+  web:
+    container_name: calculator14-jenkins
+    build:
+      context: ./Calculator14
+      dockerfile: Dockerfile
+    ports:
+      - "6014:8080"
+    restart: unless-stopped
