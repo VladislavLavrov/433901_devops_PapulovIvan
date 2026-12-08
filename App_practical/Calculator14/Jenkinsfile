@@ -11,15 +11,19 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                echo 'Сборка Docker-образа'
-                sh 'docker compose build web'
+                dir('App_practical/Calculator14') {
+                    echo 'Сборка Docker-образа'
+                    sh 'docker compose build web'
+                }
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'Запуск приложения'
-                sh 'docker compose up -d web'
+                dir('App_practical/Calculator14') {
+                    echo 'Запуск приложения'
+                    sh 'docker compose up -d web'
+                }
             }
         }
     }
