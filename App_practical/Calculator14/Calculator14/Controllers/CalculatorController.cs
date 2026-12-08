@@ -1,5 +1,10 @@
 ﻿
 using Microsoft.AspNetCore.Mvc;
+using Calculator14.Data;
+using Calculator14.Services;
+using Confluent.Kafka;
+using System.Text.Json;
+using System.Globalization;
 
 namespace Calculator14.Controllers
 {
@@ -13,6 +18,17 @@ namespace Calculator14.Controllers
 
     public class CalculatorController : Controller
     {
+        private readonly CalculatorContext _context;
+        private readonly KafkaProducerService<Null, string> _producer;
+
+        public CalculatorController(
+            CalculatorContext context,
+            KafkaProducerService<Null, string> producer)
+        {
+            _context = context;
+            _producer = producer;
+        }
+
         [HttpGet]
         public IActionResult Index()
         {
@@ -21,7 +37,7 @@ namespace Calculator14.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Calculate(
+        public async Task<IActionResult> Calculate(
             double num1,
             double num2,
             Operation operation)
@@ -32,20 +48,37 @@ namespace Calculator14.Controllers
                 return View("Index");
             }
 
-            double result = operation switch
+            var dataInputVariant = new DataInputVariant
             {
-                Operation.Add => num1 + num2,
-                Operation.Subtract => num1 - num2,
-                Operation.Multiply => num1 * num2,
-                Operation.Divide => num1 / num2,
-                _ => 0
+                Operand_1 = num1.ToString(CultureInfo.InvariantCulture),
+                Operand_2 = num2.ToString(CultureInfo.InvariantCulture),
+                Type_operation = operation.ToString()
             };
 
-            ViewBag.Result = result;
-            ViewBag.Num1 = num1;
-            ViewBag.Num2 = num2;
+            var json = JsonSerializer.Serialize(dataInputVariant);
 
+            await _producer.ProduceAsync(
+                "papulov",
+                new Message<Null, string>
+                {
+                    Value = json
+                });
+
+            ViewBag.Message = "Данные отправлены на обработку!";
             return View("Index");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Callback(
+            [FromBody] DataInputVariant inputData)
+        {
+            if (inputData == null)
+                return BadRequest();
+
+            _context.DataInputVariants.Add(inputData);
+            await _context.SaveChangesAsync();
+
+            return Ok();
         }
     }
 }

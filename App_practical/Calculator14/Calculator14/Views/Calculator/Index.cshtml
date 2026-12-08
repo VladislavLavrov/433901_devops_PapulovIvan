@@ -39,10 +39,10 @@
         </button>
     </form>
 
-    @if (ViewBag.Result != null)
+    @if (ViewBag.Message != null)
     {
-        <div class="alert alert-success mt-4">
-            Результат: @ViewBag.Result
+        <div class="alert alert-info mt-4">
+            @ViewBag.Message
         </div>
     }
 

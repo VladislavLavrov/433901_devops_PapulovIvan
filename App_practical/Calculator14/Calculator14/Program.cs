@@ -1,10 +1,16 @@
-
+using Calculator14.Services;
 using Calculator14.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+// Kafka
+builder.Services.AddSingleton<KafkaProducerHandler>();
+builder.Services.AddSingleton(typeof(KafkaProducerService<,>));
+
+builder.Services.AddHttpClient();
+builder.Services.AddHostedService<KafkaConsumerService>();
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Не задана строка подключения DefaultConnection.");
